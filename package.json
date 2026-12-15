@@ -2,7 +2,7 @@
 	"name": "good-enough-metronome",
 	"version": "0.1.11",
 	"private": true,
-	"packageManager": "pnpm@11.15.1",
+	"packageManager": "pnpm@12.29.0",
 	"scripts": {
 		"dev": "vp dev",
 		"build": "vp build",
@@ -15,21 +15,21 @@
 		"prepare": "vp config"
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-cloudflare": "^8.0.2",
-		"@sveltejs/kit": "^3.2.0",
-		"@sveltejs/vite-plugin-svelte": "^7.3.1",
-		"@types/node": "^26.6.6",
+		"@sveltejs/adapter-cloudflare": "^8.0.4",
+		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@types/node": "^26.6.11",
 		"eslint-plugin-svelte": "^3.24.1",
 		"open-props": "^1.7.23",
-		"svelte": "^5.57.3",
-		"svelte-check": "^4.7.8",
-		"svelte-eslint-parser": "^1.10.1",
+		"svelte": "^5.60.2",
+		"svelte-check": "^4.7.9",
+		"svelte-eslint-parser": "^1.13.0",
 		"tone": "^15.1.22",
 		"tslib": "^2.9.1",
-		"typescript": "^6.0.0",
+		"typescript": "^6.0.3",
 		"vite": "catalog:",
 		"vite-plus": "catalog:",
-		"wrangler": "^4.160.0"
+		"wrangler": "^4.172.1"
 	},
 	"type": "module",
 	"imports": {
