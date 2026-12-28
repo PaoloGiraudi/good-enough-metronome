@@ -1,0 +1,38 @@
+# Draft metadata for fdroiddata/metadata/com.goodmetronome.app.yml
+# The commit below is the current release commit (tag v0.1.11).
+
+Categories:
+  - Music
+License: MIT
+AuthorName: Paolo Giraudi
+WebSite: https://goodmetronome.com
+SourceCode: https://github.com/PaoloGiraudi/good-enough-metronome
+IssueTracker: https://github.com/PaoloGiraudi/good-enough-metronome/issues
+
+RepoType: git
+Repo: https://github.com/PaoloGiraudi/good-enough-metronome.git
+
+Builds:
+  - versionName: 0.1.11
+    versionCode: 1
+    commit: 98c6ee8b52348ee8b64b7b61ba3048d97af8fe61
+    prebuild:
+      - npm install -g pnpm@12.29.0
+      - pnpm install --frozen-lockfile
+    build:
+      - pnpm build:capacitor
+    gradle:
+      - yes
+    scanignore:
+      - node_modules
+    output: android/app/build/outputs/apk/release/app-release-unsigned.apk
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+UpdateCheckData: android/app/build.gradle|versionCode\s+(\d+)|package.json|"version":\s*"([^"]+)"
+CurrentVersion: 0.1.11
+CurrentVersionCode: 1
+
+MaintainerNotes: |
+  Builds the FOSS Capacitor app (com.goodmetronome.app) with no proprietary Google dependencies.
+  Requires Node.js 24+ and pnpm 12.
