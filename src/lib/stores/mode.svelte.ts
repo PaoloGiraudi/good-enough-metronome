@@ -1,3 +1,4 @@
+import { canVibrate } from '#lib/native.ts';
 import { defaultSettings, modeLabels, modes, type Mode } from '#lib/settings.ts';
 import { readSetting, writeSetting } from '#lib/storage.ts';
 
@@ -13,12 +14,14 @@ class ModeSetting {
 	};
 
 	cycle = () => {
-		const index = modes.indexOf(this.value);
-		this.set(modes[(index + 1) % modes.length]);
+		const available: readonly Mode[] = canVibrate() ? modes : modes.filter((m) => m !== 'vibrate');
+		const index = available.indexOf(this.value);
+		this.set(available[(index + 1) % available.length]);
 	};
 
 	hydrate = (fallback: Mode = defaultSettings.mode) => {
-		this.value = readSetting('mode', fallback);
+		const value = readSetting('mode', fallback);
+		this.value = value === 'vibrate' && !canVibrate() ? defaultSettings.mode : value;
 	};
 }
 
