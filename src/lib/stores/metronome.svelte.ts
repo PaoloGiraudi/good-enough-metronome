@@ -1,4 +1,12 @@
+import { browser } from '$app/env';
 import { Loop, MembraneSynth, Synth, getDraw, getTransport, start } from 'tone';
+import {
+	abandonAudioFocus,
+	onAppBackground,
+	onAudioInterruption,
+	requestAudioFocus,
+	vibrateBeat
+} from '#lib/native.ts';
 import { allowScreenSleep, keepScreenAwake } from '#lib/wake-lock.ts';
 import { beats } from './beats.svelte';
 import { bpm } from './bpm.svelte';
@@ -37,7 +45,36 @@ class Metronome {
 					this.#stop();
 				}
 			});
+
+			$effect(() => {
+				const on = this.on;
+				const currentMode = mode.value;
+
+				if (!on || currentMode === 'vibrate') return;
+
+				let cancelled = false;
+
+				void requestAudioFocus().then((granted) => {
+					if (!granted && !cancelled && this.on && mode.value !== 'vibrate') {
+						this.on = false;
+					}
+				});
+
+				return () => {
+					cancelled = true;
+					abandonAudioFocus();
+				};
+			});
 		});
+
+		if (browser) {
+			onAppBackground(() => {
+				this.on = false;
+			});
+			onAudioInterruption(() => {
+				this.on = false;
+			});
+		}
 	}
 
 	toggle = () => {
@@ -131,6 +168,11 @@ class Metronome {
 
 		if (mode.value === 'mute') return;
 
+		if (mode.value === 'vibrate') {
+			this.#vibrate(time, accent);
+			return;
+		}
+
 		const velocity = accent ? 1 : 0.7;
 
 		switch (sound.value) {
@@ -161,6 +203,14 @@ class Metronome {
 				},
 				accent ? FLASH_ACCENT_MS : FLASH_BEAT_MS
 			);
+		}, time);
+	}
+
+	#vibrate(time: number, accent: boolean) {
+		getDraw().schedule(() => {
+			if (!this.playing || mode.value !== 'vibrate') return;
+
+			vibrateBeat(accent);
 		}, time);
 	}
 

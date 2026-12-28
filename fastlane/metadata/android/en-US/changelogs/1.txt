@@ -1,0 +1,7 @@
+First F-Droid release.
+
+- Offline metronome with tap tempo, 30-300 BPM, 2-9 beats and accents
+- Click, wood and beep sounds
+- Sound, mute, flash and vibrate modes
+- Pendulum indicator, light/dark themes, screen wake lock
+- No ads, tracking or network access
