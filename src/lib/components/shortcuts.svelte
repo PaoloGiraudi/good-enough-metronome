@@ -36,8 +36,13 @@
 		text-align: center;
 	}
 
+	div {
+		display: none;
+	}
+
 	@media (min-width: 50rem) {
 		div {
+			display: block;
 			position: fixed;
 			bottom: var(--size-3);
 			left: var(--size-3);

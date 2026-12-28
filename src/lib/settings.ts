@@ -24,13 +24,14 @@ export const soundLabels: Record<SoundType, string> = {
 
 const isSoundType = (value: unknown): value is SoundType => soundTypes.includes(value as SoundType);
 
-export const modes = ['sound', 'mute', 'flash'] as const;
+export const modes = ['sound', 'mute', 'flash', 'vibrate'] as const;
 export type Mode = (typeof modes)[number];
 
 export const modeLabels: Record<Mode, string> = {
 	sound: 'Sound',
 	mute: 'No sound',
-	flash: 'Flash'
+	flash: 'Flash',
+	vibrate: 'Vibrate'
 };
 
 const isMode = (value: unknown): value is Mode => modes.includes(value as Mode);

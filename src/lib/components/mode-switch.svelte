@@ -3,15 +3,16 @@
 	import Bolt from './svg/bolt.svelte';
 	import Speaker from './svg/speaker.svelte';
 	import SpeakerOff from './svg/speaker-off.svelte';
+	import Vibrate from './svg/vibrate.svelte';
 
-	const icons = { sound: Speaker, mute: SpeakerOff, flash: Bolt };
+	const icons = { sound: Speaker, mute: SpeakerOff, flash: Bolt, vibrate: Vibrate };
 	let Icon = $derived(icons[mode.value]);
 </script>
 
 <button
 	type="button"
 	class="mode"
-	aria-label={`Audio mode: ${modeLabels[mode.value]}. Change mode`}
+	aria-label={`Beat mode: ${modeLabels[mode.value]}. Change mode`}
 	title={modeLabels[mode.value]}
 	onclick={mode.cycle}
 >
