@@ -2,6 +2,7 @@
 	"name": "good-enough-metronome",
 	"version": "0.1.11",
 	"private": true,
+	"license": "MIT",
 	"packageManager": "pnpm@12.29.0",
 	"scripts": {
 		"dev": "vp dev",
@@ -12,15 +13,21 @@
 		"lint": "vp fmt --check . && vp lint .",
 		"format": "vp fmt .",
 		"deploy": "pnpm build && wrangler deploy",
+		"build:capacitor": "vp build --mode capacitor && cap sync android",
+		"android": "pnpm build:capacitor && cap open android",
+		"assets:android": "vpx ./scripts/generate-android-assets.ts",
 		"prepare": "vp config"
 	},
 	"devDependencies": {
+		"@capacitor/cli": "9.2.1",
 		"@sveltejs/adapter-cloudflare": "^8.0.4",
+		"@sveltejs/adapter-static": "4.0.2",
 		"@sveltejs/kit": "^3.5.2",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@types/node": "^26.6.11",
 		"eslint-plugin-svelte": "^3.24.1",
 		"open-props": "^1.7.23",
+		"sharp": "0.35.5",
 		"svelte": "^5.60.2",
 		"svelte-check": "^4.7.9",
 		"svelte-eslint-parser": "^1.13.0",
@@ -37,5 +44,12 @@
 		"#lib/*": "./src/lib/*",
 		"#components/*": "./src/lib/components/*",
 		"#stores/*": "./src/lib/stores/*"
+	},
+	"dependencies": {
+		"@capacitor-community/keep-awake": "9.0.0",
+		"@capacitor/android": "9.2.1",
+		"@capacitor/app": "9.0.3",
+		"@capacitor/core": "9.2.1",
+		"@capacitor/haptics": "9.0.0"
 	}
 }
