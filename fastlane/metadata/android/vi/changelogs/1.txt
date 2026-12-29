@@ -1,0 +1,7 @@
+Bản phát hành đầu tiên cho F-Droid.
+
+- Máy đếm nhịp ngoại tuyến: tap tempo, 30-300 BPM, 2-9 nhịp và trọng âm
+- Âm thanh click, gỗ và bíp
+- Chế độ âm thanh, im lặng, nháy sáng và rung
+- Con lắc, giao diện sáng/tối, màn hình luôn bật
+- Không quảng cáo, theo dõi hay truy cập mạng

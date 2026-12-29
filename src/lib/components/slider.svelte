@@ -1,10 +1,13 @@
 <script lang="ts">
+	import { useI18n } from '#lib/i18n/context.ts';
 	import { bpm, bpmSpecs } from '#stores/bpm.svelte.ts';
+
+	const { t } = useI18n();
 </script>
 
 <input
 	type="range"
-	aria-label="Modify metronome speed"
+	aria-label={t('slider.aria')}
 	min={bpmSpecs.min}
 	max={bpmSpecs.max}
 	value={bpm.speed}

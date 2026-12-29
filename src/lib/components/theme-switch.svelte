@@ -1,16 +1,19 @@
 <script>
 	import { onMount } from 'svelte';
+	import { useI18n } from '#lib/i18n/context.ts';
 	import { theme } from '#stores/theme.svelte.ts';
 	import Sun from './svg/sun.svelte';
 	import Moon from './svg/moon.svelte';
+
+	const { t } = useI18n();
 
 	onMount(() => theme.sync());
 </script>
 
 <div>
-	<p>Select theme</p>
+	<p>{t('theme.label')}</p>
 	<button
-		aria-label="Switch theme"
+		aria-label={t('theme.aria')}
 		onclick={() => theme.set(theme.value === 'light' ? 'dark' : 'light')}
 	>
 		<span class="icon sun"><Sun /></span>

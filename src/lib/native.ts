@@ -20,6 +20,10 @@ const AudioFocus = registerPlugin<AudioFocusPlugin>('AudioFocus');
 
 const nativeHaptics = native ? import('@capacitor/haptics') : null;
 
+export function isNativePlatform(): boolean {
+	return native;
+}
+
 export function canVibrate(): boolean {
 	if (!browser) return false;
 	if (native) return true;

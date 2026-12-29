@@ -1,9 +1,15 @@
+<script lang="ts">
+	import { useI18n } from '#lib/i18n/context.ts';
+
+	const { t } = useI18n();
+</script>
+
 <div>
 	<p class="shortcuts">
-		<span class="pair"><kbd>Space</kbd> start/stop</span>
-		<span class="pair"><kbd>↑</kbd><kbd>↓</kbd> tempo</span>
-		<span class="pair"><kbd>Shift</kbd> ±10</span>
-		<span class="pair"><kbd>T</kbd> tap</span>
+		<span class="pair"><kbd>Space</kbd> {t('shortcuts.startStop')}</span>
+		<span class="pair"><kbd>↑</kbd><kbd>↓</kbd> {t('shortcuts.tempo')}</span>
+		<span class="pair"><kbd>Shift</kbd> {t('shortcuts.shift')}</span>
+		<span class="pair"><kbd>T</kbd> {t('shortcuts.tap')}</span>
 	</p>
 </div>
 
