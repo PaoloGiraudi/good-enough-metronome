@@ -1,19 +1,31 @@
 <script lang="ts">
-	import { mode, modeLabels } from '#stores/mode.svelte.ts';
+	import { useI18n } from '#lib/i18n/context.ts';
+	import type { MessageKey } from '#lib/i18n/translations.ts';
+	import { mode, type Mode } from '#stores/mode.svelte.ts';
 	import Bolt from './svg/bolt.svelte';
 	import Speaker from './svg/speaker.svelte';
 	import SpeakerOff from './svg/speaker-off.svelte';
 	import Vibrate from './svg/vibrate.svelte';
 
 	const icons = { sound: Speaker, mute: SpeakerOff, flash: Bolt, vibrate: Vibrate };
+	const labels = {
+		sound: 'mode.sound',
+		mute: 'mode.mute',
+		flash: 'mode.flash',
+		vibrate: 'mode.vibrate'
+	} satisfies Record<Mode, MessageKey>;
+
+	const { t } = useI18n();
+
 	let Icon = $derived(icons[mode.value]);
+	let label = $derived(t(labels[mode.value]));
 </script>
 
 <button
 	type="button"
 	class="mode"
-	aria-label={`Beat mode: ${modeLabels[mode.value]}. Change mode`}
-	title={modeLabels[mode.value]}
+	aria-label={t('mode.aria', { mode: label })}
+	title={label}
 	onclick={mode.cycle}
 >
 	<Icon />

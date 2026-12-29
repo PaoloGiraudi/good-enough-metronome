@@ -1,0 +1,7 @@
+Primeira versão para o F-Droid.
+
+- Metrônomo offline com tap tempo, 30-300 BPM, 2 a 9 tempos e acentos
+- Sons de clique, madeira e bipe
+- Modos som, mudo, flash e vibração
+- Pêndulo, temas claro/escuro, tela sempre ligada
+- Sem anúncios, rastreamento ou acesso à rede

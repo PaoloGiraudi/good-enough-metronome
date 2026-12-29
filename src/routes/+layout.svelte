@@ -3,10 +3,23 @@
 	import 'open-props/normalize';
 	import 'open-props/colors-hsl';
 	import '../app.css';
+	import { browser } from '$app/env';
 	import PendulumSwitch from '#components/pendulum-switch.svelte';
 	import Shortcuts from '#components/shortcuts.svelte';
 	import SoundSwitch from '#components/sound-switch.svelte';
 	import ThemeSwitch from '#components/theme-switch.svelte';
+	import {
+		defaultLocale,
+		detectDeviceLocale,
+		localeMeta,
+		locales,
+		pathForLocale,
+		type Locale
+	} from '#lib/i18n/config.ts';
+	import { setI18n, type I18n } from '#lib/i18n/context.ts';
+	import { translate, type MessageKey } from '#lib/i18n/translations.ts';
+	import { isNativePlatform } from '#lib/native.ts';
+	import { siteUrl } from '#lib/seo.ts';
 	import { beats } from '#stores/beats.svelte.ts';
 	import { bpm } from '#stores/bpm.svelte.ts';
 	import { metronome } from '#stores/metronome.svelte.ts';
@@ -14,10 +27,21 @@
 	import { pendulum } from '#stores/pendulum.svelte.ts';
 	import { sound } from '#stores/sound.svelte.ts';
 	import type { Snippet } from 'svelte';
-	import { untrack } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import type { LayoutData } from './$types';
 
 	let { data, children }: { data: LayoutData; children: Snippet } = $props();
+
+	let locale = $state<Locale>(untrack(() => data.locale));
+
+	const i18n: I18n = {
+		get locale() {
+			return locale;
+		},
+		t: (key: MessageKey, vars?: Record<string, string | number>) => translate(locale, key, vars)
+	};
+
+	setI18n(i18n);
 
 	untrack(() => {
 		bpm.hydrate(data.settings.bpm);
@@ -26,7 +50,67 @@
 		pendulum.hydrate(data.settings.pendulum);
 		sound.hydrate(data.settings.sound);
 	});
+
+	onMount(() => {
+		if (data.locale === defaultLocale && isNativePlatform()) {
+			const detected = detectDeviceLocale();
+			if (detected !== locale) locale = detected;
+		}
+	});
+
+	$effect(() => {
+		if (browser) {
+			document.documentElement.lang = localeMeta[locale].htmlLang;
+		}
+	});
+
+	const canonical = $derived(`${siteUrl}${pathForLocale(locale)}`);
+	const jsonLd = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'WebApplication',
+			name: 'Good Enough Metronome',
+			alternateName: 'GEM',
+			url: canonical,
+			inLanguage: localeMeta[locale].htmlLang,
+			applicationCategory: 'MultimediaApplication',
+			operatingSystem: 'Web',
+			isAccessibleForFree: true,
+			description: i18n.t('meta.description'),
+			image: `${siteUrl}/icons/icon_512.png`,
+			offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+		}).replaceAll('<', '\\u003c')
+	);
 </script>
+
+<svelte:head>
+	<title>{i18n.t('meta.title')}</title>
+	<meta name="description" content={i18n.t('meta.description')} />
+	<link rel="canonical" href={canonical} />
+	{#each locales as alternate (alternate)}
+		<link
+			rel="alternate"
+			hreflang={localeMeta[alternate].hreflang}
+			href={`${siteUrl}${pathForLocale(alternate)}`}
+		/>
+	{/each}
+	<link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content={i18n.t('meta.siteName')} />
+	<meta property="og:locale" content={localeMeta[locale].ogLocale} />
+	<meta property="og:title" content={i18n.t('meta.title')} />
+	<meta property="og:description" content={i18n.t('meta.description')} />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:image" content={`${siteUrl}/og-image.png`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={i18n.t('meta.ogImageAlt')} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={i18n.t('meta.title')} />
+	<meta name="twitter:description" content={i18n.t('meta.description')} />
+	<meta name="twitter:image" content={`${siteUrl}/og-image.png`} />
+	{@html `<script type="application/ld+json">${jsonLd}\u003c/script>`}
+</svelte:head>
 
 <main>
 	<div class="scroll-container">

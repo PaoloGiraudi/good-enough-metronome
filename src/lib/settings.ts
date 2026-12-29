@@ -16,23 +16,10 @@ const isBeatPattern = (value: unknown): value is BeatPattern =>
 export const soundTypes = ['click', 'wood', 'beep'] as const;
 export type SoundType = (typeof soundTypes)[number];
 
-export const soundLabels: Record<SoundType, string> = {
-	click: 'Click',
-	wood: 'Wood',
-	beep: 'Beep'
-};
-
 const isSoundType = (value: unknown): value is SoundType => soundTypes.includes(value as SoundType);
 
 export const modes = ['sound', 'mute', 'flash', 'vibrate'] as const;
 export type Mode = (typeof modes)[number];
-
-export const modeLabels: Record<Mode, string> = {
-	sound: 'Sound',
-	mute: 'No sound',
-	flash: 'Flash',
-	vibrate: 'Vibrate'
-};
 
 const isMode = (value: unknown): value is Mode => modes.includes(value as Mode);
 

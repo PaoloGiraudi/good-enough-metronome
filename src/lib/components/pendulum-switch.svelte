@@ -1,22 +1,25 @@
 <script lang="ts">
+	import { useI18n } from '#lib/i18n/context.ts';
 	import { pendulum } from '#stores/pendulum.svelte.ts';
 	import PendulumIcon from './svg/pendulum.svelte';
 	import PendulumOff from './svg/pendulum-off.svelte';
+
+	const { t } = useI18n();
 
 	let Icon = $derived(pendulum.visible ? PendulumIcon : PendulumOff);
 </script>
 
 <div>
-	<p>Pendulum</p>
+	<p>{t('pendulum.label')}</p>
 	<button
 		type="button"
 		aria-pressed={pendulum.visible}
-		aria-label={pendulum.visible ? 'Hide pendulum' : 'Show pendulum'}
-		title={pendulum.visible ? 'Hide pendulum' : 'Show pendulum'}
+		aria-label={t(pendulum.visible ? 'pendulum.hide' : 'pendulum.show')}
+		title={t(pendulum.visible ? 'pendulum.hide' : 'pendulum.show')}
 		onclick={pendulum.toggle}
 	>
 		<span class="icon"><Icon /></span>
-		<span class="label">{pendulum.visible ? 'On' : 'Off'}</span>
+		<span class="label">{t(pendulum.visible ? 'pendulum.on' : 'pendulum.off')}</span>
 	</button>
 </div>
 

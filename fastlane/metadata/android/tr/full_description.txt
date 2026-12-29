@@ -1,0 +1,15 @@
+GEM, tek bir şeyi yeterince iyi yapan basit, ücretsiz ve açık kaynaklı bir metronomdur: tempoyu korumak.
+
+Özellikler:
+- Çevrimdışı, reklamsız, hesapsız, izlemesiz ve ağ erişimi olmadan
+- Tap tempo ile 30 ila 300 BPM arası ayarlanabilir tempo
+- Özelleştirilebilir vurgularla ölçü başına 2 ila 9 vuruş
+- Üç ses: tıklama, ahşap ve bip
+- Ses, sessiz, flaş ve titreşim modları
+- Sarkaç göstergesi
+- Açık ve koyu temalar
+- Çalarken ekranı açık tutar
+- Ayarlarınızı hatırlar
+- Masaüstünde klavye kısayolları (web sürümü)
+
+GEM, https://goodmetronome.com adresinde PWA olarak da kullanılabilir

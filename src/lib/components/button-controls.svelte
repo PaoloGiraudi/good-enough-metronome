@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { useI18n } from '#lib/i18n/context.ts';
 	import type { Snippet } from 'svelte';
 	import Minus from './svg/minus.svelte';
 	import Plus from './svg/plus.svelte';
@@ -14,6 +15,15 @@
 	}
 
 	let { type, value, min, max, decrement, increment, children }: Props = $props();
+
+	const { t } = useI18n();
+
+	const typeKeys = {
+		bpm: 'controls.type.bpm',
+		beats: 'controls.type.beats'
+	} as const;
+
+	let typeLabel = $derived(t(typeKeys[type]));
 
 	const HOLD_DELAY = 400;
 	const HOLD_INTERVAL = 80;
@@ -52,8 +62,8 @@
 
 <div data-type={type}>
 	<button
-		aria-label={`Decrease ${type}`}
-		title="Decrease by 1 (shift-click for 10, hold to repeat)"
+		aria-label={t('controls.decrease', { type: typeLabel })}
+		title={t('controls.decreaseTitle')}
 		disabled={value <= min}
 		onpointerdown={(event) => handlePointerDown(event, 'decrement')}
 		onpointerup={stopRepeat}
@@ -67,8 +77,8 @@
 	</button>
 	<span class="value">{@render children()}</span>
 	<button
-		aria-label={`Increase ${type}`}
-		title="Increase by 1 (shift-click for 10, hold to repeat)"
+		aria-label={t('controls.increase', { type: typeLabel })}
+		title={t('controls.increaseTitle')}
 		disabled={value >= max}
 		onpointerdown={(event) => handlePointerDown(event, 'increment')}
 		onpointerup={stopRepeat}

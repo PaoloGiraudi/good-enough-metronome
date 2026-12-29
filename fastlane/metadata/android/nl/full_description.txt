@@ -1,0 +1,15 @@
+GEM is een eenvoudige, gratis en opensource metronoom die één ding goed genoeg doet: de maat houden.
+
+Functies:
+- Offline, zonder advertenties, accounts, tracking of netwerktoegang
+- Instelbaar tempo van 30 tot 300 BPM met tap tempo
+- 2 tot 9 tellen per maat met aanpasbare accenten
+- Drie geluiden: klik, hout en piep
+- Modi: geluid, stil, flits en trillen
+- Slingerindicator
+- Licht en donker thema
+- Houdt het scherm aan tijdens afspelen
+- Onthoudt je instellingen
+- Sneltoetsen op desktop (webversie)
+
+GEM is ook beschikbaar als PWA op https://goodmetronome.com
