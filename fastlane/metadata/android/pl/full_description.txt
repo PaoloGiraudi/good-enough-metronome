@@ -1,0 +1,15 @@
+GEM to prosty, darmowy i otwartoźródłowy metronom, który robi jedną rzecz wystarczająco dobrze: utrzymuje tempo.
+
+Funkcje:
+- Offline, bez reklam, kont, śledzenia i dostępu do sieci
+- Regulowane tempo od 30 do 300 BPM z tap tempo
+- Od 2 do 9 uderzeń na takt z konfigurowalnymi akcentami
+- Trzy dźwięki: klik, drewno i piknięcie
+- Tryby: dźwięk, cisza, błysk i wibracja
+- Wskaźnik wahadła
+- Jasny i ciemny motyw
+- Utrzymuje włączony ekran podczas odtwarzania
+- Zapamiętuje ustawienia
+- Skróty klawiszowe na komputerze (wersja webowa)
+
+GEM jest także dostępny jako PWA na https://goodmetronome.com

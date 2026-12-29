@@ -1,0 +1,7 @@
+Pierwsze wydanie na F-Droid.
+
+- Offline metronom z tap tempo, 30-300 BPM, 2-9 uderzeń i akcentami
+- Dźwięki kliknięcia, drewna i piknięcia
+- Tryby dźwięku, ciszy, błysku i wibracji
+- Wahadło, jasny/ciemny motyw, ekran pozostaje włączony
+- Bez reklam, śledzenia i dostępu do sieci

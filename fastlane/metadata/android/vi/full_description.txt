@@ -1,0 +1,15 @@
+GEM là máy đếm nhịp đơn giản, miễn phí và mã nguồn mở, làm tốt một việc: giữ nhịp.
+
+Tính năng:
+- Ngoại tuyến, không quảng cáo, tài khoản, theo dõi hay truy cập mạng
+- Điều chỉnh tốc độ từ 30 đến 300 BPM với tap tempo
+- 2 đến 9 nhịp mỗi ô nhịp với trọng âm tùy chỉnh
+- Ba âm thanh: click, gỗ và tiếng bíp
+- Các chế độ: âm thanh, im lặng, nháy sáng và rung
+- Chỉ báo con lắc
+- Giao diện sáng và tối
+- Giữ màn hình bật trong khi phát
+- Ghi nhớ cài đặt của bạn
+- Phím tắt trên máy tính (phiên bản web)
+
+GEM cũng có sẵn dưới dạng PWA tại https://goodmetronome.com

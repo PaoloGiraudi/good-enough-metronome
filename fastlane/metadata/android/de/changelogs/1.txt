@@ -1,0 +1,7 @@
+Erste F-Droid-Version.
+
+- Offline-Metronom mit Tap Tempo, 30-300 BPM, 2 bis 9 Schlägen und Akzenten
+- Klänge: Klick, Holz und Piep
+- Modi: Ton, Stumm, Blitz und Vibration
+- Pendel, helles/dunkles Design, Bildschirm bleibt wach
+- Keine Werbung, kein Tracking, kein Netzwerkzugriff

@@ -1,12 +1,15 @@
 <script>
+	import { useI18n } from '#lib/i18n/context.ts';
 	import { metronome } from '#stores/metronome.svelte.ts';
 	import Pause from './svg/pause.svelte';
 	import Play from './svg/play.svelte';
+
+	const { t } = useI18n();
 </script>
 
 <button
 	class="ghost-button"
-	aria-label={metronome.on ? 'Stop metronome' : 'Start metronome'}
+	aria-label={t(metronome.on ? 'play.stop' : 'play.start')}
 	onclick={() => (metronome.on = !metronome.on)}
 >
 	{#if metronome.on}

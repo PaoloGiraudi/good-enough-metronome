@@ -1,0 +1,15 @@
+GEM ist ein einfaches, kostenloses Open-Source-Metronom, das eine Sache gut genug macht: den Takt halten.
+
+Funktionen:
+- Offline, ohne Werbung, Konten, Tracking oder Netzwerkzugriff
+- Einstellbares Tempo von 30 bis 300 BPM mit Tap Tempo
+- 2 bis 9 Schläge pro Takt mit anpassbaren Akzenten
+- Drei Klänge: Klick, Holz und Piep
+- Schlagmodi: Ton, Stumm, Blitz und Vibration
+- Pendelanzeige
+- Helles und dunkles Design
+- Hält den Bildschirm während der Wiedergabe wach
+- Merkt sich deine Einstellungen
+- Tastaturkürzel am Desktop (Webversion)
+
+GEM ist auch als PWA unter https://goodmetronome.com verfügbar

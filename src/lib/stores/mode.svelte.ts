@@ -1,8 +1,8 @@
 import { canVibrate } from '#lib/native.ts';
-import { defaultSettings, modeLabels, modes, type Mode } from '#lib/settings.ts';
+import { defaultSettings, modes, type Mode } from '#lib/settings.ts';
 import { readSetting, writeSetting } from '#lib/storage.ts';
 
-export { modeLabels, modes };
+export { modes };
 export type { Mode };
 
 class ModeSetting {
