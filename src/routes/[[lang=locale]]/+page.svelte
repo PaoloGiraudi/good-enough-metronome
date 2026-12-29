@@ -5,9 +5,12 @@
 	import Pendulum from '#components/pendulum.svelte';
 	import PlayButton from '#components/play-button.svelte';
 	import Slider from '#components/slider.svelte';
+	import { useI18n } from '#lib/i18n/context.ts';
 	import { bpm, bpmSpecs } from '#stores/bpm.svelte.ts';
 	import { metronome } from '#stores/metronome.svelte.ts';
 	import { pendulum } from '#stores/pendulum.svelte.ts';
+
+	const { t } = useI18n();
 
 	function handleKeydown(event: KeyboardEvent) {
 		const target = event.target as HTMLElement | null;
@@ -46,7 +49,7 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<h1 class="visually-hidden">Good Enough Metronome - a free online metronome</h1>
+<h1 class="visually-hidden">{t('page.h1')}</h1>
 
 <section class="zone">
 	<div class="beats-area">
@@ -72,7 +75,9 @@
 		<div class="slider">
 			<Slider />
 		</div>
-		<button type="button" class="tap" aria-label="Tap tempo" onclick={bpm.tap}>Tap</button>
+		<button type="button" class="tap" aria-label={t('tap.aria')} onclick={bpm.tap}
+			>{t('tap.label')}</button
+		>
 	</div>
 </section>
 

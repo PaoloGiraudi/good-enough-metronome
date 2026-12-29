@@ -1,0 +1,7 @@
+Prima versione per F-Droid.
+
+- Metronomo offline con tap tempo, 30-300 BPM, da 2 a 9 battiti e accenti
+- Suoni click, legno e beep
+- Modalità suono, muto, flash e vibrazione
+- Pendolo, temi chiaro/scuro, schermo sempre acceso
+- Nessuna pubblicità, tracciamento o accesso alla rete

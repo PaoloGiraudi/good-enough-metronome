@@ -1,26 +1,29 @@
 <script lang="ts">
+	import { useI18n } from '#lib/i18n/context.ts';
 	import { beats, beatsSpecs } from '#stores/beats.svelte.ts';
 	import { metronome } from '#stores/metronome.svelte.ts';
 	import Minus from './svg/minus.svelte';
 	import Plus from './svg/plus.svelte';
+
+	const { t } = useI18n();
 </script>
 
 <div class="beats">
 	<button
 		type="button"
-		aria-label="Fewer beats"
-		title="Fewer beats"
+		aria-label={t('beats.fewer')}
+		title={t('beats.fewer')}
 		disabled={beats.values.length <= beatsSpecs.min}
 		onclick={() => beats.decrement()}
 	>
 		<Minus />
 	</button>
 
-	<div class="pads" role="group" aria-label="Beat accents">
+	<div class="pads" role="group" aria-label={t('beats.accents')}>
 		{#each beats.values as beat, i (i)}
 			<button
 				type="button"
-				aria-label={`Beat ${i + 1}, toggle accent`}
+				aria-label={t('beats.beatAria', { beat: i + 1 })}
 				aria-pressed={beat}
 				class={{ checked: beat, highlight: metronome.playing && i === metronome.currentBeat }}
 				onclick={() => beats.toggle(i)}
@@ -30,8 +33,8 @@
 
 	<button
 		type="button"
-		aria-label="More beats"
-		title="More beats"
+		aria-label={t('beats.more')}
+		title={t('beats.more')}
 		disabled={beats.values.length >= beatsSpecs.max}
 		onclick={() => beats.increment()}
 	>

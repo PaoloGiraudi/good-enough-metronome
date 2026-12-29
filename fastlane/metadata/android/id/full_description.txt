@@ -1,0 +1,15 @@
+GEM adalah metronom sederhana, gratis, dan open source yang melakukan satu hal dengan cukup baik: menjaga tempo.
+
+Fitur:
+- Offline, tanpa iklan, akun, pelacakan, atau akses jaringan
+- Tempo dapat diatur dari 30 hingga 300 BPM dengan tap tempo
+- 2 hingga 9 ketukan per birama dengan aksen yang dapat disesuaikan
+- Tiga suara: klik, kayu, dan bip
+- Mode suara, senyap, kilat, dan getar
+- Indikator pendulum
+- Tema terang dan gelap
+- Layar tetap menyala saat diputar
+- Mengingat pengaturan Anda
+- Pintasan keyboard di desktop (versi web)
+
+GEM juga tersedia sebagai PWA di https://goodmetronome.com

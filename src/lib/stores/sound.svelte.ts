@@ -1,7 +1,7 @@
-import { defaultSettings, soundLabels, soundTypes, type SoundType } from '#lib/settings.ts';
+import { defaultSettings, soundTypes, type SoundType } from '#lib/settings.ts';
 import { readSetting, writeSetting } from '#lib/storage.ts';
 
-export { soundLabels, soundTypes };
+export { soundTypes };
 export type { SoundType };
 
 class SoundSetting {

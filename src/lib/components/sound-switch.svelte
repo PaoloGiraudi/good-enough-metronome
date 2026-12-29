@@ -1,23 +1,34 @@
 <script lang="ts">
-	import { sound, soundLabels } from '#stores/sound.svelte.ts';
+	import { useI18n } from '#lib/i18n/context.ts';
+	import type { MessageKey } from '#lib/i18n/translations.ts';
+	import { sound, type SoundType } from '#stores/sound.svelte.ts';
 	import Beep from './svg/sound-beep.svelte';
 	import Click from './svg/sound-click.svelte';
 	import Wood from './svg/sound-wood.svelte';
 
 	const icons = { click: Click, wood: Wood, beep: Beep };
+	const labels = {
+		click: 'sound.click',
+		wood: 'sound.wood',
+		beep: 'sound.beep'
+	} satisfies Record<SoundType, MessageKey>;
+
+	const { t } = useI18n();
+
 	let Icon = $derived(icons[sound.value]);
+	let label = $derived(t(labels[sound.value]));
 </script>
 
 <div>
-	<p>Sound</p>
+	<p>{t('sound.label')}</p>
 	<button
 		type="button"
-		aria-label={`Sound: ${soundLabels[sound.value]}. Change sound`}
-		title={`Sound: ${soundLabels[sound.value]}`}
+		aria-label={t('sound.aria', { sound: label })}
+		title={t('sound.title', { sound: label })}
 		onclick={sound.cycle}
 	>
 		<span class="icon"><Icon /></span>
-		<span class="label">{soundLabels[sound.value]}</span>
+		<span class="label">{label}</span>
 	</button>
 </div>
 
