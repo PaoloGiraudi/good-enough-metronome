@@ -156,7 +156,17 @@
 					<PendulumSwitch />
 				</div>
 			</div>
-			<Shortcuts />
+			<div class="sidebar-bottom">
+				<Shortcuts />
+				<nav class="footer-links">
+					<a href="/privacy/index.html" data-sveltekit-reload>{i18n.t('links.privacy')}</a>
+					<a
+						href="https://github.com/PaoloGiraudi/good-enough-metronome"
+						target="_blank"
+						rel="noopener noreferrer">GitHub</a
+					>
+				</nav>
+			</div>
 		</section>
 	</div>
 </main>
@@ -263,6 +273,37 @@
 		width: 100%;
 	}
 
+	.sidebar-bottom {
+		display: flex;
+		flex-direction: column;
+		gap: var(--size-2);
+	}
+
+	.footer-links {
+		display: flex;
+		align-items: center;
+		gap: var(--size-3);
+		font-size: var(--font-size-0);
+		line-height: 1;
+	}
+
+	.footer-links a {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 1.5rem;
+		padding: var(--size-1) 0;
+		color: var(--text-1);
+		opacity: 0.55;
+		text-decoration: none;
+	}
+
+	@media (hover: hover) {
+		.footer-links a:hover {
+			opacity: 1;
+			color: var(--brand);
+		}
+	}
+
 	@media (max-height: 30rem) {
 		.metronome {
 			padding-top: var(--size-2);
@@ -297,6 +338,17 @@
 
 		.sidebar-header {
 			display: none;
+		}
+
+		.sidebar-bottom {
+			display: contents;
+		}
+
+		.footer-links {
+			position: fixed;
+			bottom: var(--size-3);
+			right: var(--size-3);
+			z-index: 10;
 		}
 	}
 </style>
