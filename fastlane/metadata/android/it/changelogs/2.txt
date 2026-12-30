@@ -1,0 +1,8 @@
+Versione 0.1.12.
+
+- Corretta la visualizzazione delle icone dopo il riavvio
+- Migliorato il layout in orizzontale sul telefono
+- Rispettato l'ordine delle lingue del dispositivo
+- Nessuna interruzione dell'audio in modalità muto o flash
+- Rilasciato l'audio quando fermo
+- Aggiunto un pulsante per aprire le impostazioni

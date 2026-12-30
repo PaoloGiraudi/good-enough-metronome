@@ -1,0 +1,8 @@
+Versão 0.1.12.
+
+- Ícones corrigidos após reiniciar
+- Layout horizontal em celulares melhorado
+- Ordem dos idiomas do dispositivo respeitada
+- Sem interrupção do áudio no modo mudo ou flash
+- Áudio liberado ao parar
+- Botão adicionado para abrir as configurações

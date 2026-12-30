@@ -1,0 +1,8 @@
+Version 0.1.12.
+
+- Symbole nach dem Neustart korrigiert
+- Querformat auf Smartphones verbessert
+- Reihenfolge der Gerätesprachen beachtet
+- Kein Audio-Fokus in Stumm- oder Blitzmodus
+- Audio beim Stoppen freigegeben
+- Schaltfläche zum Öffnen der Einstellungen

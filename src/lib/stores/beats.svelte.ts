@@ -27,8 +27,9 @@ class Beats {
 		this.#persist();
 	};
 
-	hydrate = (fallback: BeatPattern = defaultSettings.beats) => {
-		this.values = [...readSetting('beats', fallback)];
+	hydrate = (fallback: BeatPattern = defaultSettings.beats, fromStorage = true) => {
+		const values = fromStorage ? readSetting('beats', fallback) : fallback;
+		this.values = [...values];
 	};
 
 	#persist = () => writeSetting('beats', this.values);

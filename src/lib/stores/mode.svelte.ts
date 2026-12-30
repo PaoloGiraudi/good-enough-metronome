@@ -19,8 +19,8 @@ class ModeSetting {
 		this.set(available[(index + 1) % available.length]);
 	};
 
-	hydrate = (fallback: Mode = defaultSettings.mode) => {
-		const value = readSetting('mode', fallback);
+	hydrate = (fallback: Mode = defaultSettings.mode, fromStorage = true) => {
+		const value = fromStorage ? readSetting('mode', fallback) : fallback;
 		this.value = value === 'vibrate' && !canVibrate() ? defaultSettings.mode : value;
 	};
 }

@@ -1,0 +1,8 @@
+Versión 0.1.12.
+
+- Corregidos los iconos después de reiniciar
+- Mejorado el diseño horizontal en móviles
+- Respetado el orden de idiomas del dispositivo
+- Sin interrupción del audio en modo silencio o flash
+- Liberado el audio al detener
+- Añadido un botón para abrir los ajustes

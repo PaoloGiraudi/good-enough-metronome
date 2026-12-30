@@ -68,7 +68,13 @@
 		background-color: transparent;
 	}
 
-	@media (min-width: 50rem) {
+	@media (max-height: 30rem) {
+		.pads button {
+			height: var(--size-8);
+		}
+	}
+
+	@media (min-width: 50rem) and (min-height: 30rem) {
 		.pads button {
 			height: var(--size-9);
 		}
