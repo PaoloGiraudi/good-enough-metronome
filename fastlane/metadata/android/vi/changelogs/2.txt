@@ -1,0 +1,8 @@
+Phiên bản 0.1.12.
+
+- Sửa biểu tượng sau khi khởi động lại
+- Cải thiện bố cục ngang trên điện thoại
+- Tôn trọng thứ tự ngôn ngữ thiết bị
+- Không chiếm quyền ưu tiên âm thanh ở chế độ im lặng hoặc nháy sáng
+- Giải phóng âm thanh khi dừng
+- Thêm nút mở cài đặt

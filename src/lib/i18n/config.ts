@@ -61,7 +61,7 @@ export function detectDeviceLocale(): Locale {
 	const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
 	for (const language of languages) {
 		const code = language.toLowerCase().split('-')[0];
-		if (isLocale(code) && code !== defaultLocale) return code;
+		if (isLocale(code)) return code;
 	}
 
 	return defaultLocale;

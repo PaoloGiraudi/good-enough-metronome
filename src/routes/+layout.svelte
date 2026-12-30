@@ -8,6 +8,7 @@
 	import Shortcuts from '#components/shortcuts.svelte';
 	import SoundSwitch from '#components/sound-switch.svelte';
 	import ThemeSwitch from '#components/theme-switch.svelte';
+	import Close from '#components/svg/close.svelte';
 	import {
 		defaultLocale,
 		detectDeviceLocale,
@@ -44,19 +45,36 @@
 	setI18n(i18n);
 
 	untrack(() => {
+		bpm.hydrate(data.settings.bpm, false);
+		beats.hydrate(data.settings.beats, false);
+		mode.hydrate(data.settings.mode, false);
+		pendulum.hydrate(data.settings.pendulum, false);
+		sound.hydrate(data.settings.sound, false);
+	});
+
+	onMount(() => {
 		bpm.hydrate(data.settings.bpm);
 		beats.hydrate(data.settings.beats);
 		mode.hydrate(data.settings.mode);
 		pendulum.hydrate(data.settings.pendulum);
 		sound.hydrate(data.settings.sound);
-	});
 
-	onMount(() => {
 		if (data.locale === defaultLocale && isNativePlatform()) {
 			const detected = detectDeviceLocale();
 			if (detected !== locale) locale = detected;
 		}
 	});
+
+	function closeSettings() {
+		const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		document.getElementById('metronome')?.scrollIntoView({
+			behavior: reducedMotion ? 'auto' : 'smooth',
+			block: 'nearest',
+			inline: 'start'
+		});
+		document.getElementById('settings-button')?.focus({ preventScroll: true });
+	}
 
 	$effect(() => {
 		if (browser) {
@@ -109,19 +127,34 @@
 	<meta name="twitter:title" content={i18n.t('meta.title')} />
 	<meta name="twitter:description" content={i18n.t('meta.description')} />
 	<meta name="twitter:image" content={`${siteUrl}/og-image.png`} />
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	{@html `<script type="application/ld+json">${jsonLd}\u003c/script>`}
 </svelte:head>
 
 <main>
 	<div class="scroll-container">
-		<section class="metronome" data-flash={metronome.flashLevel}>
+		<section class="metronome" id="metronome" data-flash={metronome.flashLevel}>
 			{@render children()}
 		</section>
-		<section class="sidebar">
-			<div class="settings">
-				<ThemeSwitch />
-				<SoundSwitch />
-				<PendulumSwitch />
+		<section class="sidebar" id="settings" tabindex="-1">
+			<div class="sidebar-content">
+				<header class="sidebar-header">
+					<h2>{i18n.t('settings.title')}</h2>
+					<button
+						type="button"
+						id="settings-close"
+						aria-label={i18n.t('settings.close')}
+						title={i18n.t('settings.close')}
+						onclick={closeSettings}
+					>
+						<Close />
+					</button>
+				</header>
+				<div class="settings">
+					<ThemeSwitch />
+					<SoundSwitch />
+					<PendulumSwitch />
+				</div>
 			</div>
 			<Shortcuts />
 		</section>
@@ -149,7 +182,6 @@
 		display: flex;
 		direction: ltr;
 		width: 100vw;
-		max-inline-size: var(--size-md);
 		background-color: var(--surface-1);
 		flex-direction: column;
 		padding: var(--size-4);
@@ -188,6 +220,42 @@
 		justify-content: space-between;
 	}
 
+	.sidebar:focus {
+		outline: none;
+	}
+
+	.sidebar-content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--size-4);
+	}
+
+	.sidebar-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--size-3);
+	}
+
+	.sidebar-header h2 {
+		margin: 0;
+		font-size: var(--font-size-3);
+	}
+
+	.sidebar-header button {
+		width: var(--tap-size);
+		height: var(--tap-size);
+		aspect-ratio: 1;
+		border: var(--border-size-1) solid var(--surface-2);
+		border-radius: var(--radius-round);
+	}
+
+	@media (hover: hover) {
+		.sidebar-header button:hover {
+			border-color: var(--brand);
+		}
+	}
+
 	.settings {
 		display: flex;
 		flex-direction: column;
@@ -195,7 +263,13 @@
 		width: 100%;
 	}
 
-	@media (min-width: 50rem) {
+	@media (max-height: 30rem) {
+		.metronome {
+			padding-top: var(--size-2);
+		}
+	}
+
+	@media (min-width: 50rem) and (min-height: 30rem) {
 		main {
 			display: grid;
 			place-items: center;
@@ -215,12 +289,14 @@
 			box-shadow: var(--shadow-3);
 		}
 
-		.sidebar {
+		.sidebar,
+		.sidebar-content,
+		.settings {
 			display: contents;
 		}
 
-		.settings {
-			display: contents;
+		.sidebar-header {
+			display: none;
 		}
 	}
 </style>
