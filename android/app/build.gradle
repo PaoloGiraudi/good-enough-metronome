@@ -15,7 +15,7 @@ android {
     defaultConfig {
         applicationId "com.goodmetronome.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 2
+        versionCode 3
         versionName packageJson.version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
