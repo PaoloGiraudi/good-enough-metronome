@@ -1,0 +1,8 @@
+Versie 0.1.12.
+
+- Pictogrammen na herstarten gecorrigeerd
+- Horizontale indeling op telefoons verbeterd
+- Volgorde van apparaattalen gerespecteerd
+- Geen audiofocus in stille of flitsmodus
+- Audio vrijgegeven bij stoppen
+- Knop toegevoegd om instellingen te openen

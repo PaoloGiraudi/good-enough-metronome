@@ -16,7 +16,7 @@ html {
 	--tap-size: 2.75rem;
 }
 
-@media (min-width: 50rem) {
+@media (min-width: 50rem) and (min-height: 30rem) {
 	:root {
 		--tap-size: 3rem;
 	}

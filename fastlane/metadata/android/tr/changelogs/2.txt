@@ -1,0 +1,8 @@
+Sürüm 0.1.12.
+
+- Yeniden başlatma sonrası simgeler düzeltildi
+- Telefon yatay düzeni iyileştirildi
+- Cihaz dil sırasına uyuldu
+- Sessiz veya flaş modunda ses odağı alınmıyor
+- Durdurulduğunda ses serbest bırakılıyor
+- Ayarları açmak için düğme eklendi

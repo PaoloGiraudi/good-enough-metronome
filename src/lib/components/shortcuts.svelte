@@ -46,7 +46,7 @@
 		display: none;
 	}
 
-	@media (min-width: 50rem) {
+	@media (min-width: 50rem) and (min-height: 30rem) {
 		div {
 			display: block;
 			position: fixed;

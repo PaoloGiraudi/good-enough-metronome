@@ -122,4 +122,10 @@
 			font-size: var(--size-10);
 		}
 	}
+
+	@media (max-height: 30rem) {
+		div[data-type='bpm'] {
+			font-size: var(--size-9);
+		}
+	}
 </style>

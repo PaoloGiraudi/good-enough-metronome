@@ -4,6 +4,7 @@
 	import ModeSwitch from '#components/mode-switch.svelte';
 	import Pendulum from '#components/pendulum.svelte';
 	import PlayButton from '#components/play-button.svelte';
+	import SettingsButton from '#components/settings-button.svelte';
 	import Slider from '#components/slider.svelte';
 	import { useI18n } from '#lib/i18n/context.ts';
 	import { bpm, bpmSpecs } from '#stores/bpm.svelte.ts';
@@ -83,6 +84,7 @@
 
 <section class="zone">
 	<div class="transport">
+		<SettingsButton />
 		<PlayButton />
 		<ModeSwitch />
 	</div>
@@ -114,7 +116,7 @@
 		flex: 1 1 auto;
 	}
 
-	@media (min-width: 50rem) {
+	@media (min-width: 50rem) and (min-height: 30rem) {
 		.zone {
 			padding: var(--size-5) 0;
 		}
@@ -139,6 +141,18 @@
 		flex-direction: column;
 		gap: var(--size-8);
 		width: 100%;
+	}
+
+	@media (max-height: 30rem) {
+		.zone {
+			padding: var(--size-2) 0;
+		}
+		.beats-area {
+			gap: var(--size-2);
+		}
+		.tempo {
+			gap: var(--size-2);
+		}
 	}
 
 	.slider {

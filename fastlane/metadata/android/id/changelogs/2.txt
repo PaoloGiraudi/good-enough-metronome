@@ -1,0 +1,8 @@
+Versi 0.1.12.
+
+- Ikona diperbaiki setelah mulai ulang
+- Tata letak lanskap ponsel ditingkatkan
+- Urutan bahasa perangkat dihormati
+- Tidak mengambil fokus audio di mode senyap atau kilat
+- Audio dilepas saat berhenti
+- Tombol untuk membuka pengaturan ditambahkan

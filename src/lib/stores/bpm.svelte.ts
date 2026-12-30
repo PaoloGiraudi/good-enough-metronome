@@ -45,8 +45,8 @@ class Bpm {
 		this.#apply(60000 / averageInterval);
 	};
 
-	hydrate = (fallback: number = defaultSettings.bpm) => {
-		this.speed = readSetting('bpm', clampBpm(fallback));
+	hydrate = (fallback: number = defaultSettings.bpm, fromStorage = true) => {
+		this.speed = fromStorage ? readSetting('bpm', clampBpm(fallback)) : clampBpm(fallback);
 	};
 
 	#apply = (value: number) => {

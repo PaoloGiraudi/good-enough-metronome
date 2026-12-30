@@ -56,7 +56,7 @@
 		display: flex;
 	}
 
-	@media (min-width: 50rem) {
+	@media (min-width: 50rem) and (min-height: 30rem) {
 		button {
 			position: absolute;
 			top: var(--size-3);
