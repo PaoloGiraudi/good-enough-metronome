@@ -9,8 +9,8 @@ class PendulumSetting {
 		writeSetting('pendulum', this.visible);
 	};
 
-	hydrate = (fallback: boolean = defaultSettings.pendulum) => {
-		this.visible = readSetting('pendulum', fallback);
+	hydrate = (fallback: boolean = defaultSettings.pendulum, fromStorage = true) => {
+		this.visible = fromStorage ? readSetting('pendulum', fallback) : fallback;
 	};
 }
 

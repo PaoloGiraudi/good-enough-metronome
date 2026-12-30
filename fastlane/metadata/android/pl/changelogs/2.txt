@@ -1,0 +1,8 @@
+Wersja 0.1.12.
+
+- Poprawiono ikony po ponownym uruchomieniu
+- Ulepszono układ poziomy na telefonach
+- Uwzględniono kolejność języków urządzenia
+- Brak przejmowania fokusa audio w trybie ciszy i błysku
+- Zwalnianie audio po zatrzymaniu
+- Dodano przycisk otwierania ustawień

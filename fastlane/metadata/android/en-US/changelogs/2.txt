@@ -1,0 +1,8 @@
+Version 0.1.12.
+
+- Fix mode and settings icons after restarting
+- Improve phone landscape layout
+- Respect the device language order
+- No audio focus takeover in mute or flash mode
+- Release audio when stopped
+- Add a button to open settings

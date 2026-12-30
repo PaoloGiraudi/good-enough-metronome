@@ -17,8 +17,8 @@ class SoundSetting {
 		this.set(soundTypes[(index + 1) % soundTypes.length]);
 	};
 
-	hydrate = (fallback: SoundType = defaultSettings.sound) => {
-		this.value = readSetting('sound', fallback);
+	hydrate = (fallback: SoundType = defaultSettings.sound, fromStorage = true) => {
+		this.value = fromStorage ? readSetting('sound', fallback) : fallback;
 	};
 }
 

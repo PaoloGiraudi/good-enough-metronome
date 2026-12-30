@@ -1,5 +1,5 @@
 import { browser } from '$app/env';
-import { Loop, MembraneSynth, Synth, getDraw, getTransport, start } from 'tone';
+import type { Loop, MembraneSynth, Synth } from 'tone';
 import {
 	abandonAudioFocus,
 	onAppBackground,
@@ -16,6 +16,8 @@ import { sound } from './sound.svelte';
 const FLASH_ACCENT_MS = 100;
 const FLASH_BEAT_MS = 70;
 
+type ToneModule = typeof import('tone');
+
 class Metronome {
 	on = $state(false);
 	playing = $state(false);
@@ -23,6 +25,7 @@ class Metronome {
 	beatCount = $state(0);
 	flashLevel = $state(0);
 
+	#tone: ToneModule | null = null;
 	#synth: Synth | null = null;
 	#beep: Synth | null = null;
 	#wood: MembraneSynth | null = null;
@@ -35,7 +38,8 @@ class Metronome {
 		$effect.root(() => {
 			$effect(() => {
 				const speed = bpm.speed;
-				if (this.#synth) getTransport().bpm.value = speed;
+				const tone = this.#tone;
+				if (this.#synth && tone) tone.getTransport().bpm.value = speed;
 			});
 
 			$effect(() => {
@@ -50,12 +54,12 @@ class Metronome {
 				const on = this.on;
 				const currentMode = mode.value;
 
-				if (!on || currentMode === 'vibrate') return;
+				if (!on || currentMode !== 'sound') return;
 
 				let cancelled = false;
 
 				void requestAudioFocus().then((granted) => {
-					if (!granted && !cancelled && this.on && mode.value !== 'vibrate') {
+					if (!granted && !cancelled && this.on && mode.value === 'sound') {
 						this.on = false;
 					}
 				});
@@ -84,16 +88,37 @@ class Metronome {
 	async #start() {
 		const token = ++this.#startToken;
 
+		let tone = this.#tone;
+
+		if (!tone) {
+			try {
+				tone = await import('tone');
+			} catch {
+				if (token === this.#startToken) this.on = false;
+				return;
+			}
+
+			this.#tone = tone;
+
+			if (!this.on || token !== this.#startToken) {
+				if (!this.on) this.#suspendContext();
+				return;
+			}
+		}
+
 		try {
-			await start();
+			await tone.start();
 		} catch {
-			this.on = false;
+			if (token === this.#startToken) this.on = false;
 			return;
 		}
 
-		if (!this.on || token !== this.#startToken) return;
+		if (!this.on || token !== this.#startToken) {
+			if (!this.on) this.#suspendContext();
+			return;
+		}
 
-		this.#init();
+		this.#init(tone);
 
 		this.#tick = 0;
 		this.currentBeat = 0;
@@ -101,7 +126,7 @@ class Metronome {
 		this.playing = true;
 		keepScreenAwake();
 
-		const transport = getTransport();
+		const transport = tone.getTransport();
 		transport.bpm.value = bpm.speed;
 		transport.stop();
 		transport.position = 0;
@@ -113,8 +138,9 @@ class Metronome {
 	#stop() {
 		this.#startToken++;
 
-		if (this.#synth) {
-			getTransport().stop();
+		const tone = this.#tone;
+		if (this.#synth && tone) {
+			tone.getTransport().stop();
 			this.#loop?.stop();
 		}
 
@@ -124,24 +150,35 @@ class Metronome {
 		this.beatCount = 0;
 		this.#stopFlash();
 		allowScreenSleep();
+		this.#suspendContext();
 	}
 
-	#init() {
+	#suspendContext() {
+		const raw: unknown = this.#tone?.getContext().rawContext;
+		if (typeof raw !== 'object' || raw === null) return;
+
+		const context = raw as { state?: string; suspend?: () => Promise<unknown> };
+		if (context.state !== 'running' || typeof context.suspend !== 'function') return;
+
+		void context.suspend().catch(() => {});
+	}
+
+	#init(tone: ToneModule) {
 		if (this.#synth) return;
 
-		this.#synth = new Synth({
+		this.#synth = new tone.Synth({
 			oscillator: { type: 'triangle' },
 			envelope: { attack: 0.001, decay: 0.03, sustain: 0, release: 0.02 }
 		}).toDestination();
 		this.#synth.volume.value = -8;
 
-		this.#beep = new Synth({
+		this.#beep = new tone.Synth({
 			oscillator: { type: 'sine' },
 			envelope: { attack: 0.001, decay: 0.09, sustain: 0, release: 0.04 }
 		}).toDestination();
 		this.#beep.volume.value = -10;
 
-		this.#wood = new MembraneSynth({
+		this.#wood = new tone.MembraneSynth({
 			pitchDecay: 0.008,
 			octaves: 2,
 			oscillator: { type: 'sine' },
@@ -149,7 +186,7 @@ class Metronome {
 		}).toDestination();
 		this.#wood.volume.value = -6;
 
-		this.#loop = new Loop((time) => this.#onTick(time), '4n');
+		this.#loop = new tone.Loop((time) => this.#onTick(time), '4n');
 	}
 
 	#onTick(time: number) {
@@ -190,7 +227,7 @@ class Metronome {
 	#flash(time: number, accent: boolean) {
 		const level = accent ? 2 : 1;
 
-		getDraw().schedule(() => {
+		this.#tone?.getDraw().schedule(() => {
 			if (!this.playing) return;
 
 			this.flashLevel = level;
@@ -207,7 +244,7 @@ class Metronome {
 	}
 
 	#vibrate(time: number, accent: boolean) {
-		getDraw().schedule(() => {
+		this.#tone?.getDraw().schedule(() => {
 			if (!this.playing || mode.value !== 'vibrate') return;
 
 			vibrateBeat(accent);
@@ -224,7 +261,7 @@ class Metronome {
 	}
 
 	#show(beat: number, time: number) {
-		getDraw().schedule(() => {
+		this.#tone?.getDraw().schedule(() => {
 			if (this.playing) {
 				this.currentBeat = beat;
 				this.beatCount++;

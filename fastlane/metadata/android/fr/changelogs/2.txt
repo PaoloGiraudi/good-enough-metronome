@@ -1,0 +1,8 @@
+Version 0.1.12.
+
+- Icônes corrigées après un redémarrage
+- Meilleure mise en page en mode paysage
+- Respect de l'ordre des langues de l'appareil
+- Pas de prise du focus audio en mode muet ou flash
+- Audio libéré à l'arrêt
+- Bouton ajouté pour ouvrir les paramètres

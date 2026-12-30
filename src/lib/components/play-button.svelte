@@ -29,4 +29,10 @@
 			height: var(--size-9);
 		}
 	}
+
+	@media (max-height: 30rem) {
+		button {
+			height: var(--size-8);
+		}
+	}
 </style>
