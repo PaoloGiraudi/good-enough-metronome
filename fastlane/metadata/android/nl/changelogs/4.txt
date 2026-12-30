@@ -1,0 +1,7 @@
+Eerste release.
+
+- Offline metronoom met tap tempo, 30-300 BPM, 2-9 tellen en accenten
+- Klik-, hout- en piepgeluiden
+- Modi: geluid, stil, flits en trillen
+- Slinger, licht/donker thema, scherm blijft aan
+- Geen advertenties, tracking of netwerktoegang

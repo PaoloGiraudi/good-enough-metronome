@@ -1,0 +1,7 @@
+Rilis pertama.
+
+- Metronom offline dengan tap tempo, 30-300 BPM, 2-9 ketukan dan aksen
+- Suara klik, kayu dan bip
+- Mode suara, senyap, kilat dan getar
+- Pendulum, tema terang/gelap, layar tetap menyala
+- Tanpa iklan, pelacakan, atau akses jaringan
