@@ -1,0 +1,7 @@
+İlk sürüm.
+
+- Çevrimdışı metronom: tap tempo, 30-300 BPM, 2-9 vuruş ve vurgular
+- Tıklama, ahşap ve bip sesleri
+- Ses, sessiz, flaş ve titreşim modları
+- Sarkaç, açık/koyu temalar, ekran açık kalır
+- Reklam, izleme veya ağ erişimi yok
