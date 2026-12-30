@@ -1,0 +1,7 @@
+Première version.
+
+- Métronome hors ligne avec tap tempo, 30-300 BPM, 2 à 9 temps et accents
+- Sons clic, bois et bip
+- Modes son, silencieux, flash et vibration
+- Pendule, thèmes clair/sombre, écran toujours allumé
+- Sans publicité, suivi ni accès réseau
