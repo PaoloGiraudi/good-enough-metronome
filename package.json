@@ -1,6 +1,6 @@
 {
 	"name": "good-enough-metronome",
-	"version": "0.1.12",
+	"version": "0.1.13",
 	"private": true,
 	"license": "MIT",
 	"packageManager": "pnpm@12.29.0",
